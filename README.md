@@ -4,9 +4,9 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.11 | 07.12.2026 |
+| `index.html` | Auswahlseite | 1.12 | 07.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.15 | 07.12.2026 |
-| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.15 | 07.12.2026 |
+| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.16 | 07.12.2026 |
 | `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 2.9 | 07.12.2026 |
 | `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.5 | 07.12.2026 |
 
