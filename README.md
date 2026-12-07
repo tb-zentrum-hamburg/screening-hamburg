@@ -4,11 +4,11 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.19 | 07.12.2026 |
+| `index.html` | Auswahlseite | 1.20 | 07.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.15 | 07.12.2026 |
 | `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.22 | 07.12.2026 |
 | `laender.html` | Hilfsliste: Länder mit TB-Inzidenz über 100/100.000 (aus uma.html) | 1.0 | 07.12.2026 |
-| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.0 | 07.12.2026 |
+| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.1 | 07.12.2026 |
 | `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.5 | 07.12.2026 |
 
 Jede Entscheidungshilfe enthält Risikoabfrage, Handlungsplan mit Zuständigkeiten, Prozessschema (SVG, durchlaufene Pfade hervorgehoben) und Zuständigkeitsmatrix. Der Änderungsverlauf steht jeweils in der Seite unter „Allgemeine Grundlagen und Grenzen“.
