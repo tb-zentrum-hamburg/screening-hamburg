@@ -4,7 +4,7 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.28 | 08.12.2026 |
+| `index.html` | Auswahlseite | 1.29 | 08.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.21 | 08.12.2026 |
 | `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.28 | 08.12.2026 |
 | `laender.html` | Hilfsliste: Länder mit TB-Inzidenz über 100/100.000 (aus uma.html) | 1.0 | 07.12.2026 |
@@ -29,4 +29,4 @@ GitHub Pages: Branch `main`, Ordner `/` (Root). Lokal genügt das Öffnen von `i
 
 ## Versionspflege
 
-Bei jeder Änderung an einer Entscheidungshilfe die Versionsnummer anheben, den Änderungsverlauf in der Seite ergänzen und die Tabelle oben sowie die Versionsangabe in `index.html` anpassen; auch die Auswahlseite selbst trägt eine Version (Kopf und Fußzeile). Änderungen an `index.html`: 1.3 (01.12.2026) Versionsangaben der Karten nachgeführt; 1.2 (24.11.2026) GoatCounter-Seitenaufrufstatistik, Hinweis in der Fußzeile; 1.1 (22.11.2026) Versionsanzeige eingeführt, Kontakt-Fenster; zuvor ohne Zählung.
+Bei jeder Änderung an einer Entscheidungshilfe die Versionsnummer anheben, den Änderungsverlauf in der Seite ergänzen und die Tabelle oben sowie die Versionsangabe in `index.html` anpassen; auch die Auswahlseite selbst trägt eine Version (Kopf und Fußzeile). Änderungen an `index.html`: 1.29 (08.12.2026) UMA-Karte mit Titel „Unbegleitete minderjährige Ausländer*innen (UMA)“ und beteiligten Stellen im Untertitel; 1.3 (01.12.2026) Versionsangaben der Karten nachgeführt; 1.2 (24.11.2026) GoatCounter-Seitenaufrufstatistik, Hinweis in der Fußzeile; 1.1 (22.11.2026) Versionsanzeige eingeführt, Kontakt-Fenster; zuvor ohne Zählung.
