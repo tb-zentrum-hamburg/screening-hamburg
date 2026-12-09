@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMA-Screening – Schritte gemeinsam besprechen</title>
+<meta name="robots" content="noindex"><meta name="description" content="Besprechungsblatt zum UMA-Prozessschema: Schritte anklicken, Notizen, Status und Beschlüsse je Schritt eintragen.">
+<style>
+:root{--navy:#003063;--ink:#1c2433;--mut:#5b667a;--line:#d5dbe5;--bg:#f4f6fa;--off:#003063;--ok:#2e8540;--chg:#e0693c;--q:#7a3fb0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:700}header .sub{font-size:12.5px;opacity:.8}
+.tabs{margin-left:auto;display:flex;gap:6px}.tabs button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;padding:5px 12px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+.back{color:#fff;font-size:13px;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 12px;text-decoration:none}#conn{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18)}
+</style>
+<header><div><h1>UMA-Screening – Schritte gemeinsam besprechen</h1><div class="sub">Besprechungsblatt · Prozessschema UMA, Version 5.29 · Stand 09.12.2026 · Version 1.0 · Tuberkulose-Zentrum Hamburg</div></div><a class="back" href="index.html">← Zurück zur Auswahl</a><span id="conn">lokal gespeichert</span><div class="tabs"><button id="tS" aria-pressed="true">Schema</button><button id="tL" aria-pressed="false">Liste aller Schritte</button><button id="tC" title="Alle Schritte mit Notizen als Text kopieren">Protokoll kopieren</button><button id="tE" title="Notizen als Datei speichern">Notizen exportieren</button><button id="tI" title="Gespeicherte Notizen wieder laden">Notizen importieren</button><input type="file" id="fi" accept="application/json,.json" hidden></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:14px;padding:14px;max-width:1900px;margin:0 auto}
+#schemaPane{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;height:calc(100vh - 100px);min-height:420px;position:relative}
+#svgbox svg{display:block;height:auto}
+#zoom{position:sticky;top:0;left:0;z-index:2;background:rgba(255,255,255,.95);padding:6px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;font-size:13px}
+#zoom button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer}
+.nd{cursor:pointer}.nd:hover rect,.nd:hover polygon{stroke-width:4}
+.nd.sel rect,.nd.sel polygon{stroke:#e10019!important;stroke-width:6!important}
+.badge circle{stroke:#fff;stroke-width:2}.badge text{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none}
+#panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;height:calc(100vh - 100px);overflow:auto;min-height:420px}
+#panel h2{font-size:19px;margin:6px 0 4px;color:var(--navy)}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:#e8eef6;color:var(--navy);margin-right:6px}
+.nav{display:flex;gap:8px;align-items:center;margin-bottom:6px}.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}.nav .cnt{margin-left:auto;color:var(--mut);font-size:13px}
+.next{margin:10px 0;padding:8px 10px;background:#f4f6fa;border-radius:6px;font-size:14px}.next a{color:var(--navy);cursor:pointer;text-decoration:underline}
+label.f{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+textarea,input[type=text]{width:100%;border:1px solid #b9c3d3;border-radius:6px;padding:8px 10px;background:#fffdf3}
+textarea{min-height:130px;resize:vertical}textarea.s{min-height:70px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:2px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed=true]{color:#fff;font-weight:700}
+.seg button[data-s=offen][aria-pressed=true]{background:var(--off);border-color:var(--off)}
+.seg button[data-s=geklaert][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.seg button[data-s=aenderung][aria-pressed=true]{background:var(--chg);border-color:var(--chg)}
+.seg button[data-s=rueck][aria-pressed=true]{background:var(--q);border-color:var(--q)}
+#save{font-size:12px;color:var(--mut);margin-top:8px;min-height:16px}
+#listView{display:none;padding:14px;max-width:1900px;margin:0 auto}
+#listView table{width:100%;border-collapse:collapse;background:#fff}
+#listView th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-size:13px;position:sticky;top:0}
+#listView td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;font-size:13.5px;white-space:pre-wrap}
+#listView tr.r{cursor:pointer}#listView tr.r:hover td{background:#eef3fa}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.flt{margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.flt button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 11px;cursor:pointer}.flt button[aria-pressed=true]{background:var(--navy);color:#fff}
+.legend{font-size:12.5px;color:var(--mut);margin-top:14px}
+@media (max-width:1000px){main{grid-template-columns:1fr}#schemaPane,#panel{height:auto;max-height:80vh}}
+</style>
+<main id="main">
+<div id="schemaPane"><div id="zoom"><button id="zo">−</button><button id="zi">+</button><button id="zf">einpassen</button><span style="color:#5b667a">Kästchen anklicken oder mit ← → durch die Schritte gehen</span></div><div id="svgbox"><svg id="schema-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 2100.0 2740.0" role="img" aria-label="Swimlane-Prozessschema UMA-Screening mit Zuständigkeiten" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="uma-arr" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><path d="M0,0 L20,8 L0,16 z" fill="#555"></path></marker><marker id="uma-arr2" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="20" refX="25" refY="10" orient="auto"><path d="M0,0 L26,10 L0,20 z" fill="#1f2a44"></path></marker></defs>
+<rect width="2100" height="2670" fill="#fff"></rect>
+<text x="1050.0" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a44">Screening unbegleiteter minderjähriger Ausländer (UMA) auf Tuberkulose und tuberkulöse Infektion (TBI) – Prozess mit Zuständigkeiten</text>
+<rect x="10" y="56" width="250" height="2594" fill="#ffffff" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="10" y="56" width="250" height="58" fill="#1f2a44"></rect>
+<text x="135" y="82" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Kinder- und Jugendnotdienst</text>
+<text x="135" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">(KJND)</text>
+<rect x="260" y="56" width="380" height="2594" fill="#e8eef8" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="260" y="56" width="380" height="58" fill="#1f2a44"></rect>
+<text x="450" y="82" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Pädiatrie / Pädiatrische Radiologie</text>
+<text x="450" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">(Kinderkrankenhaus / Kinderradiologie / Pädiater)</text>
+<rect x="640" y="56" width="710" height="2594" fill="#ffffff" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="640" y="56" width="710" height="58" fill="#1f2a44"></rect>
+<text x="995" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Gutachtendienst</text>
+<text x="995" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">Gesundheitsamt Altona</text>
+<rect x="1350" y="56" width="250" height="2594" fill="#e8eef8" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="1350" y="56" width="250" height="58" fill="#1f2a44"></rect>
+<text x="1475" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Tuberkulose-Zentrum</text>
+<text x="1475" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">Hamburg (Röntgen ab 15 J.; QFT-Eingang)</text>
+<rect x="1600" y="56" width="230" height="2594" fill="#ffffff" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="1600" y="56" width="230" height="58" fill="#1f2a44"></rect>
+<text x="1715" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Pneumologie</text>
+<text x="1715" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">(stationäre Abteilung)</text>
+<rect x="1830" y="56" width="260" height="2594" fill="#e8eef8" stroke="#9aa5bd" stroke-width="1.5"></rect>
+<rect x="1830" y="56" width="260" height="58" fill="#1f2a44"></rect>
+<text x="1960" y="82" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Ambulante Pneumologie</text>
+<text x="1960" y="102" text-anchor="middle" font-size="12.5" fill="#dfe6f5">und Infektiologie</text>
+<g id="n-herk" class="nd">
+<rect x="20" y="125" width="230" height="110" rx="10" fill="#ece7dc" stroke="#8a7f6a" stroke-width="2"></rect>
+<text x="135" y="156.5" text-anchor="middle" font-size="16" font-weight="700" fill="#33302a">Inobhutnahme UMA</text>
+<text x="135" y="175.5" text-anchor="middle" font-size="13.5" fill="#33302a">Abfrage Herkunftsland</text>
+<text x="135" y="194.5" text-anchor="middle" font-size="13.5" fill="#33302a">und Inzidenz des Landes</text>
+<text x="135" y="213.5" text-anchor="middle" font-size="13.5" fill="#33302a">(Einstufung dokumentieren)</text>
+</g>
+<polyline class="e" data-e="herk&gt;kjhoch" points="135,235 135,275" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-kjhoch" class="nd">
+<polygon points="135,275 255,350 135,425 15,350" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="135" y="329.5" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">Ab 15 Jahren,</text>
+<text x="135" y="346.5" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">Inzidenz &gt;100/100.000</text>
+<text x="135" y="363.5" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">oder MDR/RR &gt;10 %,</text>
+<text x="135" y="380.5" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">nicht schwanger?</text>
+</g>
+<polyline class="e" data-e="kjhoch&gt;trusp" points="255,350 1475,350 1475,400" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="270" y="338" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja: Überweisung zum Röntgen</text>
+<polyline class="e" data-e="kjhoch&gt;start" points="135,425 135,640 725,640" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="147" y="455" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-start" class="nd">
+<rect x="725" y="600" width="270" height="80" rx="10" fill="#ece7dc" stroke="#8a7f6a" stroke-width="2"></rect>
+<text x="860" y="626" text-anchor="middle" font-size="16" font-weight="700" fill="#33302a">Gesundheitsuntersuchung</text>
+<text x="860" y="645" text-anchor="middle" font-size="13.5" fill="#33302a">nach § 36 Abs. 4 IfSG</text>
+<text x="860" y="664" text-anchor="middle" font-size="13.5" fill="#33302a">mit Anamnese und klin. Untersuchung</text>
+</g>
+<polyline class="e" data-e="start&gt;abfr" points="860,680 860,725" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-abfr" class="nd">
+<rect x="725" y="725" width="270" height="100" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="860" y="751.5" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">Abfrage</text>
+<text x="860" y="770.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">1. komplexe Fluchtroute</text>
+<text x="860" y="789.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">2. infektionsrelevanter TB-Kontakt</text>
+<text x="860" y="808.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">3. typische TB-Symptome</text>
+</g>
+<polyline class="e" data-e="abfr&gt;sym" points="860,825 860,865" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-sym" class="nd">
+<polygon points="860,865 1010,920 860,975 710,920" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="860" y="916" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Typische TB-Symptome</text>
+<text x="860" y="934" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">oder Befunde?</text>
+</g>
+<polyline class="e" data-not="u15a" data-e="sym&gt;abkl" data-c="adult" points="1010,920 1607,920" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1030" y="908" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja, ab 15 J.</text>
+<polyline class="e" data-e="sym&gt;abklk" data-c="child" points="710,920 560,920" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="635" y="908" text-anchor="middle" font-size="16" font-weight="700" font-style="italic" fill="#222">ja, unter 15 J.</text>
+<polyline class="e" data-e="sym&gt;u15a" points="860,975 860,1015" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="872" y="1000" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-u15a" class="nd">
+<polygon points="860,1015 980,1070 860,1125 740,1070" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="860" y="1066" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Unter 15 Jahre</text>
+<text x="860" y="1084" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">alt?</text>
+</g>
+<polyline class="e" data-e="u15a&gt;qft" data-c="child" points="740,1070 665,1070 665,1700 765,1700" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="690" y="1058" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<text x="672" y="1094" text-anchor="start" font-size="12.5" fill="#555">(UMA-Status gilt als</text>
+<text x="672" y="1110" text-anchor="start" font-size="12.5" fill="#555">Risikofaktor)</text>
+<polyline class="e" data-e="u15a&gt;contact" points="860,1125 860,1150" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="872" y="1143" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-contact" class="nd">
+<polygon points="860,1150 1030,1215 860,1280 690,1215" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="860" y="1202" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Infektionsrelevanter</text>
+<text x="860" y="1220" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">TB-Kontakt oder Schwangere</text>
+<text x="860" y="1238" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">(Hochinzidenz)?</text>
+</g>
+<polyline class="e" data-e="contact&gt;qft" data-c="con" points="690,1215 665,1215" fill="none" stroke="#555" stroke-width="2"></polyline>
+<text x="672" y="1203" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<polyline class="e" data-e="contact&gt;route" points="860,1280 860,1315" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="872" y="1302" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-route" class="nd">
+<polygon points="860,1315 1000,1395 860,1475 720,1395" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="860" y="1373" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Risikofaktor</text>
+<text x="860" y="1391" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">komplexe Fluchtroute</text>
+<text x="860" y="1409" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">(Kriegs-/</text>
+<text x="860" y="1427" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Krisenregion)?</text>
+</g>
+<polyline class="e" data-e="route&gt;kein" points="860,1475 860,1515" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="872" y="1500" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-kein" class="nd">
+<rect x="765" y="1515" width="190" height="84" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="860" y="1562.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+</g>
+<polyline class="e" data-e="route&gt;zeugb" points="1000,1395 1030,1395" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text text-anchor="start" x="1010" y="1383" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<g id="n-zeugb" class="nd">
+<rect x="1030" y="1352" width="186" height="86" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1123" y="1400.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+</g>
+<polyline class="e" data-e="zeugb&gt;opt" points="1216,1395 1241,1395" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-opt" class="nd">
+<rect x="1241" y="1352" width="106" height="86" rx="10" fill="#fdf1ec" stroke="#e0693c" stroke-width="2" stroke-dasharray="8 5"></rect>
+<text x="1294" y="1381.0" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Empfehlung</text>
+<text x="1294" y="1400.0" text-anchor="middle" font-size="13.5" fill="#8a2c0e">TBI-Screening</text>
+<text x="1294" y="1419.0" text-anchor="middle" font-size="13.5" fill="#8a2c0e">(QFT)</text>
+</g>
+<polyline class="e" data-e="opt&gt;qft" points="1294,1438 1294,1700 955,1700" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-qft" class="nd">
+<rect x="765" y="1665" width="190" height="70" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="860" y="1705" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">QFT-Abnahme</text>
+</g>
+<polyline class="e" data-e="qft&gt;qfteing" points="860,1735 860,1772 1360,1772" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-trusp" class="nd">
+<rect x="1360" y="400" width="230" height="84" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="1475" y="428" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">Röntgen-Thorax-</text>
+<text x="1475" y="447" text-anchor="middle" font-size="13.5" fill="#3d2a6b">Untersuchung (TRU)</text>
+<text x="1475" y="466" text-anchor="middle" font-size="13.5" fill="#3d2a6b">ab 15 Jahre</text>
+</g>
+<polyline class="e" data-e="trusp&gt;rxauf" points="1475,484 1475,520" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-rxauf" class="nd">
+<polygon points="1475,520 1570,570 1475,620 1380,570" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="1475" y="566" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Röntgenbefund</text>
+<text x="1475" y="584" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">auffällig?</text>
+</g>
+<polyline class="e" data-not="truauf" data-e="rxauf&gt;abkl" points="1570,570 1607,570" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1578" y="558" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<g id="n-abkl" class="nd" data-from="rxauf" data-not="truauf">
+<rect x="1607" y="520" width="215" height="100" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="1714.5" y="555.5" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Abklärung aktive TB</text>
+<text x="1714.5" y="574.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Pneumologie (stationär),</text>
+<text x="1714.5" y="593.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">ggf. Behandlung</text>
+</g>
+<polyline class="e" data-e="rxauf&gt;zeugr" points="1475,620 1475,645" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1487" y="638" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-zeugr" class="nd">
+<rect x="1360" y="645" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1475" y="690.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+</g>
+<polyline class="e" data-e="zeugr&gt;qfto" points="1475,725 1475,750" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-qfto" class="nd">
+<polygon points="1475,750 1590,810 1475,870 1360,810" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="1475" y="798" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">Inzidenz &gt;100/100.000</text>
+<text x="1475" y="815" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">oder komplexe Fluchtroute</text>
+<text x="1475" y="832" text-anchor="middle" font-size="14" font-weight="700" fill="#164a7e">(Kriegs-/Krisenregion)?</text>
+</g>
+<polyline class="e" data-e="qfto&gt;opt" points="1360,810 1294,810 1294,1352" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1300" y="798" text-anchor="end" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<polyline class="e" data-e="qfto&gt;keinq" points="1475,870 1475,960" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1487" y="892" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-keinq" class="nd">
+<rect x="1360" y="960" width="230" height="80" rx="10" fill="#ece7dc" stroke="#8a7f6a" stroke-width="2"></rect>
+<text x="1475" y="986" text-anchor="middle" font-size="16" font-weight="700" fill="#33302a">Kein QFT-Angebot</text>
+<text x="1475" y="1005" text-anchor="middle" font-size="13.5" fill="#33302a">(Zeugnis bereits durch</text>
+<text x="1475" y="1024" text-anchor="middle" font-size="13.5" fill="#33302a">TBZ ausgestellt)</text>
+</g>
+<g id="n-qfteing" class="nd">
+<rect x="1360" y="1730" width="230" height="84" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="1475" y="1758" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">QFT-Ergebnis geht im</text>
+<text x="1475" y="1777" text-anchor="middle" font-size="13.5" fill="#3d2a6b">Tuberkulose-Zentrum ein</text>
+<text x="1475" y="1796" text-anchor="middle" font-size="13.5" fill="#3d2a6b">(Weichenstellung dort)</text>
+</g>
+<polyline class="e" data-e="qfteing&gt;qftpos" points="1475,1814 1475,1840" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-qftpos" class="nd">
+<polygon points="1475,1840 1570,1895 1475,1950 1380,1895" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="1475" y="1900" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">QFT positiv?</text>
+</g>
+<polyline class="e" data-e="qftpos&gt;zeugn" points="1380,1895 1330,1895" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1372" y="1883" text-anchor="end" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-zeugn" class="nd">
+<rect x="1090" y="1855" width="240" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1210" y="1881.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+<text x="1210" y="1900.0" text-anchor="middle" font-size="13.5" fill="#2b4d12">(GA Altona, falls nicht</text>
+<text x="1210" y="1919.0" text-anchor="middle" font-size="13.5" fill="#2b4d12">bereits ausgestellt)</text>
+</g>
+<polyline class="e" data-e="zeugn&gt;keinw" points="1090,1895 250,1895" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-keinw" class="nd">
+<rect x="20" y="1855" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="135" y="1881" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="135" y="1900" text-anchor="middle" font-size="13.5" fill="#2b4d12">kein weiterer</text>
+<text x="135" y="1919" text-anchor="middle" font-size="13.5" fill="#2b4d12">Handlungsbedarf</text>
+</g>
+<polyline class="e" data-e="qftpos&gt;u15b" points="1475,1950 1475,1990" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1487" y="1976" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<g id="n-u15b" class="nd">
+<polygon points="1475,1990 1575,2040 1475,2090 1375,2040" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="1475" y="2036" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Unter 15 Jahre</text>
+<text x="1475" y="2054" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">alt?</text>
+</g>
+<polyline class="e" data-e="u15b&gt;rxk" points="1375,2040 580,2040" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1340" y="2028" text-anchor="end" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<polyline class="e" data-e="u15b&gt;trufalls" points="1475,2090 1475,2130" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1487" y="2118" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-trufalls" class="nd">
+<rect x="1360" y="2130" width="230" height="90" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="1475" y="2161" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">Röntgen-Thorax-</text>
+<text x="1475" y="2180" text-anchor="middle" font-size="13.5" fill="#3d2a6b">Untersuchung (TRU),</text>
+<text x="1475" y="2199" text-anchor="middle" font-size="13.5" fill="#3d2a6b">falls noch nicht erfolgt</text>
+</g>
+<polyline class="e" data-e="trufalls&gt;truauf" points="1475,2220 1475,2260" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-truauf" class="nd">
+<polygon points="1475,2260 1570,2310 1475,2360 1380,2310" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="1475" y="2306" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">TRU-Befund</text>
+<text x="1475" y="2324" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">auffällig?</text>
+</g>
+<polyline class="e" data-e="truauf&gt;abkl" points="1570,2310 1607,2310" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1582" y="2298" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<polyline class="e" data-e="truauf&gt;zeugp" points="1475,2360 1475,2410" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="1487" y="2390" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-zeugp" class="nd">
+<rect x="1360" y="2410" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1475" y="2436.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+<text x="1475" y="2455.0" text-anchor="middle" font-size="13.5" fill="#2b4d12">(falls nicht bereits</text>
+<text x="1475" y="2474.0" text-anchor="middle" font-size="13.5" fill="#2b4d12">ausgestellt)</text>
+</g>
+<polyline class="e" data-e="zeugp&gt;ptorg" points="1360,2465 250,2465" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-ptorg" class="nd">
+<rect x="20" y="2430" width="230" height="100" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="135" y="2456.5" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">Information an KJND:</text>
+<text x="135" y="2475.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">präventive Therapie</text>
+<text x="135" y="2494.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">organisieren (mit Unterstützung</text>
+<text x="135" y="2513.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">des Tuberkulose-Zentrums)</text>
+</g>
+<polyline class="e" data-e="ptorg&gt;pt15" points="135,2530 135,2575 1840,2575" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-pt15" class="nd">
+<rect x="1840" y="2485" width="240" height="150" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="1960" y="2508" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Präventive Therapie</text>
+<text x="1960" y="2527" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Jugendliche ab 15 J.</text>
+<text x="1960" y="2546" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Lungenfachärzt(inn)en</text>
+<text x="1960" y="2565" text-anchor="middle" font-size="13.5" fill="#8a2c0e">oder Infektiolog(inn)en</text>
+<text x="1960" y="2584" text-anchor="middle" font-size="13.5" fill="#8a2c0e">bei MDR/RR-Herkunft:</text>
+<text x="1960" y="2603" text-anchor="middle" font-size="13.5" fill="#8a2c0e">individuelle Nutzen-</text>
+<text x="1960" y="2622" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Risiko-Abwägung</text>
+</g>
+<g id="n-abklk" class="nd">
+<rect x="320" y="875" width="240" height="90" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="440" y="906" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Abklärung aktive TB</text>
+<text x="440" y="925" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Kinderkrankenhaus,</text>
+<text x="440" y="944" text-anchor="middle" font-size="13.5" fill="#8a2c0e">ggf. Behandlung</text>
+</g>
+<g id="n-rxk" class="nd">
+<rect x="300" y="1955" width="280" height="100" rx="10" fill="#e8e1f5" stroke="#8466bd" stroke-width="2"></rect>
+<text x="440" y="1981.5" text-anchor="middle" font-size="16" font-weight="700" fill="#3d2a6b">Röntgen (Ausschluss</text>
+<text x="440" y="2000.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">aktive TB)</text>
+<text x="440" y="2019.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">Altonaer Kinderkrankenhaus</text>
+<text x="440" y="2038.5" text-anchor="middle" font-size="13.5" fill="#3d2a6b">oder Kinderradiologie</text>
+</g>
+<polyline class="e" data-e="rxk&gt;rxkauf" points="440,2055 440,2090" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-rxkauf" class="nd">
+<polygon points="440,2090 535,2140 440,2190 345,2140" fill="#ddeefb" stroke="#2f7ac0" stroke-width="2.5"></polygon>
+<text x="440" y="2136" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">Befund</text>
+<text x="440" y="2154" text-anchor="middle" font-size="15" font-weight="700" fill="#164a7e">auffällig?</text>
+</g>
+<polyline class="e" data-e="rxkauf&gt;zeugk" points="440,2190 440,2215" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="452" y="2208" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">nein</text>
+<g id="n-zeugk" class="nd">
+<rect x="295" y="2215" width="290" height="70" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="440" y="2255.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Zeugnis nach § 36 IfSG</text>
+</g>
+<polyline class="e" data-e="zeugk&gt;ptk" points="440,2285 440,2315" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-ptk" class="nd">
+<rect x="295" y="2315" width="290" height="100" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="440" y="2341.5" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Präventive Therapie</text>
+<text x="440" y="2360.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Kinder</text>
+<text x="440" y="2379.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Altonaer Kinderkrankenhaus</text>
+<text x="440" y="2398.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">oder niedergelassene Pädiater</text>
+</g>
+<g id="n-kjab" class="nd" data-from="abklk">
+<rect x="20" y="880" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="135" y="906" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="135" y="925" text-anchor="middle" font-size="13.5" fill="#2b4d12">Einweisung ins</text>
+<text x="135" y="944" text-anchor="middle" font-size="13.5" fill="#2b4d12">Krankenhaus</text>
+</g>
+<polyline class="e" data-e="abklk&gt;kjab" points="320,900 250,900" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<polyline class="e" data-e="ptk&gt;kjinfo" points="295,2365 250,2365" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g id="n-kjinfo" class="nd">
+<rect x="20" y="2315" width="230" height="100" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="135" y="2360.5" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="135" y="2379.5" text-anchor="middle" font-size="13.5" fill="#2b4d12">präventive Therapie</text>
+</g>
+<polyline class="e" data-e="rxkauf&gt;abklk" points="345,2140 275,2140 275,920 320,920" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<text x="288" y="2128" text-anchor="start" font-size="16" font-weight="700" font-style="italic" fill="#222">ja</text>
+<text x="1050" y="2692" text-anchor="middle" font-size="13.5" fill="#333">Bereits ausgestelltes Zeugnis (Pfad ohne Röntgen): Bei später auffälligem Röntgen nach positivem QFT</text>
+<text x="1050" y="2710" text-anchor="middle" font-size="13.5" fill="#333">gilt es vorbehaltlich der Abklärung der radiologischen Auffälligkeiten.</text>
+<g class="nd" data-n="abkl" data-from="sym" data-not="u15a" data-c="adult">
+<rect x="1607" y="870" width="215" height="100" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="1714.5" y="905.5" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Abklärung aktive TB</text>
+<text x="1714.5" y="924.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Pneumologie (stationär),</text>
+<text x="1714.5" y="943.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">ggf. Behandlung</text>
+</g>
+<g class="nd" data-n="abkl" data-from="truauf">
+<rect x="1607" y="2260" width="215" height="100" rx="10" fill="#fbe0d3" stroke="#e0693c" stroke-width="2"></rect>
+<text x="1714.5" y="2295.5" text-anchor="middle" font-size="16" font-weight="700" fill="#8a2c0e">Abklärung aktive TB</text>
+<text x="1714.5" y="2314.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">Pneumologie (stationär),</text>
+<text x="1714.5" y="2333.5" text-anchor="middle" font-size="13.5" fill="#8a2c0e">ggf. Behandlung</text>
+</g>
+<g class="nd" data-n="kjab" data-from="sym" data-not="u15a" data-c="adult">
+<rect x="1600" y="990" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1715" y="1016" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="1715" y="1035" text-anchor="middle" font-size="13.5" fill="#2b4d12">Einweisung ins</text>
+<text x="1715" y="1054" text-anchor="middle" font-size="13.5" fill="#2b4d12">Krankenhaus</text>
+</g>
+<polyline class="e" data-e="abkl&gt;kjab" data-from="sym" data-not="u15a" data-c="adult" points="1715,970 1715,990" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g class="nd" data-n="kjab" data-from="rxauf" data-not="truauf">
+<rect x="1600" y="640" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1715" y="666" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="1715" y="685" text-anchor="middle" font-size="13.5" fill="#2b4d12">Einweisung ins</text>
+<text x="1715" y="704" text-anchor="middle" font-size="13.5" fill="#2b4d12">Krankenhaus</text>
+</g>
+<polyline class="e" data-e="abkl&gt;kjab" data-from="rxauf" data-not="truauf" points="1715,620 1715,640" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+<g class="nd" data-n="kjab" data-from="truauf">
+<rect x="1600" y="2380" width="230" height="80" rx="10" fill="#e3f0d8" stroke="#6a9f3a" stroke-width="2"></rect>
+<text x="1715" y="2406" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4d12">Information an KJND:</text>
+<text x="1715" y="2425" text-anchor="middle" font-size="13.5" fill="#2b4d12">Einweisung ins</text>
+<text x="1715" y="2444" text-anchor="middle" font-size="13.5" fill="#2b4d12">Krankenhaus</text>
+</g>
+<polyline class="e" data-e="abkl&gt;kjab" data-from="truauf" points="1715,2360 1715,2380" fill="none" stroke="#555" stroke-width="2" marker-end="url(#uma-arr)"></polyline>
+</svg></div></div>
+<aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="listView"></div>
+<script>
+const STEPS=[{"n": 1, "k": "herk", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Inobhutnahme UMA", "text": "Abfrage Herkunftsland und Inzidenz des Landes; Einstufung dokumentieren.", "dec": false, "next": [{"l": "", "t": 2}]}, {"n": 2, "k": "kjhoch", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Ab 15 Jahren, Inzidenz >100/100.000 oder MDR/RR >10 %, nicht schwanger?", "text": "", "dec": true, "next": [{"l": "ja: Überweisung zum Röntgen", "t": 3}, {"l": "nein", "t": 10}]}, {"n": 3, "k": "trusp", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Röntgen-Thorax-Untersuchung (TRU) ab 15 Jahre", "text": "Röntgenaufnahme im Tuberkulose-Zentrum.", "dec": false, "next": [{"l": "", "t": 4}]}, {"n": 4, "k": "rxauf", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Röntgenbefund auffällig?", "text": "", "dec": true, "next": [{"l": "ja", "t": 5}, {"l": "nein", "t": 6}]}, {"n": 5, "k": "abkl", "lane": "Pneumologie (stationär)", "title": "Abklärung aktive TB", "text": "Pneumologie (stationär), ggf. Behandlung.", "dec": false, "next": [{"l": "", "t": 35}]}, {"n": 6, "k": "zeugr", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Zeugnis nach § 36 IfSG", "text": "Zeugnis nach unauffälligem Röntgen; stellt das Tuberkulose-Zentrum immer sofort aus.", "dec": false, "next": [{"l": "", "t": 7}]}, {"n": 7, "k": "qfto", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Inzidenz >100/100.000 oder komplexe Fluchtroute (Kriegs-/Krisenregion)?", "text": "zum QFT-Angebot", "dec": true, "next": [{"l": "ja", "t": 8}, {"l": "nein", "t": 9}]}, {"n": 8, "k": "opt", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Empfehlung TBI-Screening (QFT)", "text": "Freiwilliges QFT-Angebot.", "dec": false, "next": [{"l": "", "t": 19}]}, {"n": 9, "k": "keinq", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Kein QFT-Angebot", "text": "Zeugnis bereits durch das Tuberkulose-Zentrum ausgestellt.", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}, {"n": 10, "k": "start", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Gesundheitsuntersuchung nach § 36 Abs. 4 IfSG", "text": "Mit Anamnese und klinischer Untersuchung.", "dec": false, "next": [{"l": "", "t": 11}]}, {"n": 11, "k": "abfr", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Abfrage", "text": "1. komplexe Fluchtroute, 2. infektionsrelevanter TB-Kontakt, 3. typische TB-Symptome.", "dec": false, "next": [{"l": "", "t": 12}]}, {"n": 12, "k": "sym", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Typische TB-Symptome oder Befunde?", "text": "", "dec": true, "next": [{"l": "ja, ab 15 J.", "t": 5}, {"l": "ja, unter 15 J.", "t": 13}, {"l": "nein", "t": 14}]}, {"n": 13, "k": "abklk", "lane": "Pädiatrie / Pädiatrische Radiologie", "title": "Abklärung aktive TB", "text": "Kinderkrankenhaus, ggf. Behandlung.", "dec": false, "next": [{"l": "", "t": 35}]}, {"n": 14, "k": "u15a", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Unter 15 Jahre alt?", "text": "(UMA-Status gilt als Risikofaktor).", "dec": true, "next": [{"l": "ja", "t": 19}, {"l": "nein", "t": 15}]}, {"n": 15, "k": "contact", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Infektionsrelevanter TB-Kontakt oder Schwangere (Hochinzidenz)?", "text": "", "dec": true, "next": [{"l": "ja", "t": 19}, {"l": "nein", "t": 16}]}, {"n": 16, "k": "route", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Risikofaktor komplexe Fluchtroute (Kriegs-/Krisenregion)?", "text": "", "dec": true, "next": [{"l": "ja", "t": 17}, {"l": "nein", "t": 18}]}, {"n": 17, "k": "zeugb", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Zeugnis nach § 36 IfSG", "text": "Ausstellung auf Basis von Anamnese und Befund, vor dem freiwilligen QFT-Angebot.", "dec": false, "next": [{"l": "", "t": 8}]}, {"n": 18, "k": "kein", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Zeugnis nach § 36 IfSG", "text": "Kein Röntgen und kein QFT; Zeugnis auf Grundlage von Anamnese und Befund.", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}, {"n": 19, "k": "qft", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "QFT-Abnahme", "text": "Blutentnahme für den Interferon-Gamma-Test.", "dec": false, "next": [{"l": "", "t": 20}]}, {"n": 20, "k": "qfteing", "lane": "Tuberkulose-Zentrum Hamburg", "title": "QFT-Ergebnis geht im Tuberkulose-Zentrum ein", "text": "Weichenstellung im Tuberkulose-Zentrum.", "dec": false, "next": [{"l": "", "t": 21}]}, {"n": 21, "k": "qftpos", "lane": "Tuberkulose-Zentrum Hamburg", "title": "QFT positiv?", "text": "", "dec": true, "next": [{"l": "ja", "t": 24}, {"l": "nein", "t": 22}]}, {"n": 22, "k": "zeugn", "lane": "Gutachtendienst, Gesundheitsamt Altona", "title": "Zeugnis nach § 36 IfSG", "text": "Gutachtendienst GA Altona, falls nicht bereits ausgestellt.", "dec": false, "next": [{"l": "", "t": 23}]}, {"n": 23, "k": "keinw", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Information an KJND: kein weiterer Handlungsbedarf", "text": "", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}, {"n": 24, "k": "u15b", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Unter 15 Jahre alt?", "text": "", "dec": true, "next": [{"l": "ja", "t": 25}, {"l": "nein", "t": 30}]}, {"n": 25, "k": "rxk", "lane": "Pädiatrie / Pädiatrische Radiologie", "title": "Röntgen (Ausschluss aktive TB)", "text": "Altonaer Kinderkrankenhaus oder Kinderradiologie.", "dec": false, "next": [{"l": "", "t": 26}]}, {"n": 26, "k": "rxkauf", "lane": "Pädiatrie / Pädiatrische Radiologie", "title": "Befund auffällig?", "text": "", "dec": true, "next": [{"l": "ja", "t": 13}, {"l": "nein", "t": 27}]}, {"n": 27, "k": "zeugk", "lane": "Pädiatrie / Pädiatrische Radiologie", "title": "Zeugnis nach § 36 IfSG", "text": "Ausstellung durch das Kinderkrankenhaus nach unauffälligem Röntgen.", "dec": false, "next": [{"l": "", "t": 28}]}, {"n": 28, "k": "ptk", "lane": "Pädiatrie / Pädiatrische Radiologie", "title": "Präventive Therapie (Kinder)", "text": "Altonaer Kinderkrankenhaus oder niedergelassene Pädiater.", "dec": false, "next": [{"l": "", "t": 29}]}, {"n": 29, "k": "kjinfo", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Information an KJND: präventive Therapie", "text": "", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}, {"n": 30, "k": "trufalls", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Röntgen-Thorax-Untersuchung (TRU), falls noch nicht erfolgt", "text": "Ab 15 Jahre.", "dec": false, "next": [{"l": "", "t": 31}]}, {"n": 31, "k": "truauf", "lane": "Tuberkulose-Zentrum Hamburg", "title": "TRU-Befund auffällig?", "text": "", "dec": true, "next": [{"l": "ja", "t": 5}, {"l": "nein", "t": 32}]}, {"n": 32, "k": "zeugp", "lane": "Tuberkulose-Zentrum Hamburg", "title": "Zeugnis nach § 36 IfSG", "text": "Falls nicht bereits ausgestellt.", "dec": false, "next": [{"l": "", "t": 33}]}, {"n": 33, "k": "ptorg", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Information an KJND: präventive Therapie organisieren", "text": "Mit Unterstützung des Tuberkulose-Zentrums.", "dec": false, "next": [{"l": "", "t": 34}]}, {"n": 34, "k": "pt15", "lane": "Ambulante Pneumologie und Infektiologie", "title": "Präventive Therapie (Jugendliche ab 15 J.)", "text": "Lungenfachärzt(inn)en oder Infektiolog(inn)en; bei MDR/RR-Herkunft individuelle Nutzen-Risiko-Abwägung.", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}, {"n": 35, "k": "kjab", "lane": "Kinder- und Jugendnotdienst (KJND)", "title": "Information an KJND: Einweisung ins Krankenhaus", "text": "", "dec": false, "next": [{"l": "Ende des Prozesses", "t": 0}]}];
+const ST=[['offen','offen','#003063'],['geklaert','geklärt','#2e8540'],['aenderung','Änderungsbedarf','#e0693c'],['rueck','Rückfrage','#7a3fb0']];
+const col=s=>(ST.find(x=>x[0]===s)||ST[0])[2];const lab=s=>(ST.find(x=>x[0]===s)||ST[0])[1];
+const $=id=>document.getElementById(id);
+const state={};STEPS.forEach(s=>state[s.n]={status:'offen',note:'',decision:'',owner:''});
+let cur=1,db=null,col_=null,zoomW=null;
+const svg=document.querySelector('#svgbox svg');
+const byK={};STEPS.forEach(s=>byK[s.k]=s);
+const nodes=[];
+svg.querySelectorAll('g.nd').forEach(g=>{const k=g.id?g.id.replace(/^n-/,''):g.getAttribute('data-n');const s=byK[k];if(!s)return;
+  const bb=g.getBBox(),ns='http://www.w3.org/2000/svg';const b=document.createElementNS(ns,'g');b.setAttribute('class','badge');
+  const c=document.createElementNS(ns,'circle');c.setAttribute('cx',bb.x+4);c.setAttribute('cy',bb.y+4);c.setAttribute('r',17);
+  const t=document.createElementNS(ns,'text');t.setAttribute('x',bb.x+4);t.setAttribute('y',bb.y+(s.n>9?9.5:10.5));t.setAttribute('font-size',s.n>9?17:19);t.textContent=s.n;
+  b.append(c,t);g.append(b);g.dataset.step=s.n;nodes.push({g,c,n:s.n});
+  g.addEventListener('click',()=>select(s.n,false));});
+function paintBadges(){nodes.forEach(o=>o.c.setAttribute('fill',col(state[o.n].status)));nodes.forEach(o=>o.g.classList.toggle('sel',o.n===cur));}
+function setZoom(w){zoomW=Math.max(700,Math.min(4000,w));svg.style.width=zoomW+'px';}
+function fit(){setZoom($('schemaPane').clientWidth-4);}
+fit();$('zi').onclick=()=>setZoom(zoomW*1.2);$('zo').onclick=()=>setZoom(zoomW/1.2);$('zf').onclick=fit;
+function scrollTo_(n){const o=nodes.find(x=>x.n===n);if(!o)return;const p=$('schemaPane'),r=o.g.getBoundingClientRect(),pr=p.getBoundingClientRect();
+  p.scrollTo({left:p.scrollLeft+r.left-pr.left-pr.width/2+r.width/2,top:p.scrollTop+r.top-pr.top-pr.height/2+r.height/2,behavior:'smooth'});}
+function el(t,cls,txt){const e=document.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+let timers={};
+function field(label,key,tag,cls){const w=document.createDocumentFragment();const l=el('label','f',label);const inp=tag==='input'?el('input'):el('textarea',cls);if(tag==='input')inp.type='text';
+  inp.id='fld_'+key;inp.value=state[cur][key]||'';inp.addEventListener('input',()=>{state[cur][key]=inp.value;queue(cur,key);});inp.addEventListener('blur',()=>flush(cur));l.htmlFor=inp.id;w.append(l,inp);return w;}
+function renderPanel(){const s=STEPS[cur-1],p=$('panel');p.textContent='';
+  const nav=el('div','nav');const pb=el('button','','← zurück'),nb=el('button','','weiter →');pb.onclick=()=>select(cur-1,true);nb.onclick=()=>select(cur+1,true);pb.disabled=cur<=1;nb.disabled=cur>=STEPS.length;
+  nav.append(pb,nb,el('span','cnt','Schritt '+cur+' von '+STEPS.length));p.append(nav);
+  p.append(el('span','chip',s.lane));if(s.dec)p.append(el('span','chip','Entscheidung'));
+  p.append(el('h2','',cur+'. '+s.title));if(s.text)p.append(el('div','',s.text));
+  const nx=el('div','next');nx.append(el('b','','Weiter: '));
+  s.next.forEach((x,i)=>{if(i)nx.append(document.createElement('br'));if(x.l&&x.t)nx.append(x.l+' → ');else if(x.l&&!x.t){nx.append(x.l);return}
+    if(x.t){const a=el('a','','Schritt '+x.t+': '+STEPS[x.t-1].title);a.onclick=()=>select(x.t,true);nx.append(x.l?'':'→ ',a);}});
+  p.append(nx);
+  p.append(el('label','f','Status'));const seg=el('div','seg');ST.forEach(([k,t])=>{const b=el('button','',t);b.dataset.s=k;b.setAttribute('aria-pressed',state[cur].status===k);b.onclick=()=>{state[cur].status=k;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===k));paintBadges();queue(cur,'status',true);renderList();};seg.append(b);});p.append(seg);
+  p.append(field('Notizen','note','textarea'));p.append(field('Beschluss / Aufgabe','decision','textarea','s'));p.append(field('Verantwortlich','owner','input'));
+  p.append(el('div','',''));p.lastChild.id='save';
+  p.append(el('div','legend','Die Eingaben werden automatisch in diesem Browser gespeichert (keine Übertragung an einen Server). Zum Weitergeben oder Sichern oben „Notizen exportieren“ nutzen, später mit „Notizen importieren“ wieder laden. Die Farbe der Nummern im Schema zeigt den Status: dunkelblau offen, grün geklärt, orange Änderungsbedarf, violett Rückfrage.'));
+  showSave();}
+function showSave(msg){const e=$('save');if(e)e.textContent=msg||'';}
+function select(n,scroll){if(n<1||n>STEPS.length)return;flush(cur);cur=n;paintBadges();renderPanel();if(scroll!==false)scrollTo_(n);}
+function queue(n,key,now){showSave('Speichere …');clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),now?50:900);}
+const KEY='uma-notizen-v1';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
+function flush(n){if(!timers[n])return;clearTimeout(timers[n]);delete timers[n];
+  showSave(persist()?'Gespeichert '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' (nur in diesem Browser)':'Speichern im Browser nicht möglich: bitte Notizen exportieren.');}
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)mergeIn(r);}catch(e){}}
+function mergeIn(r){let c=0;for(const k in r){const n=Number(k),s=r[k];if(!(n>=1&&n<=STEPS.length)||!s||typeof s!=='object')continue;
+  ['status','note','decision','owner'].forEach(f=>{if(typeof s[f]==='string'){state[n][f]=f==='status'&&!ST.some(x=>x[0]===s[f])?'offen':s[f];}});c++;}return c;}
+function applyRemote(n,d){if(!d||!STEPS[n-1])return;const loc=state[n];const act=document.activeElement;
+  ['status','note','decision','owner'].forEach(k=>{if(typeof d[k]!=='string')return;if(timers[n]&&n===cur)return;if(n===cur&&act&&act.id==='fld_'+k)return;loc[k]=d[k];});
+  paintBadges();if(n===cur){['note','decision','owner'].forEach(k=>{const i=$('fld_'+k);if(i&&i!==document.activeElement)i.value=loc[k]||'';});document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===loc.status));}
+  renderList();}
+let filt='alle';
+function renderList(){const v=$('listView');if(v.style.display==='none'&&v.dataset.init)return;v.dataset.init='1';v.textContent='';
+  const f=el('div','flt');f.append(el('span','','Filter:'));[['alle','alle']].concat(ST.map(x=>[x[0],x[1]])).forEach(([k,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',filt===k);b.onclick=()=>{filt=k;renderList();};f.append(b);});v.append(f);
+  const t=el('table');const h=el('tr');['Nr.','Zuständigkeit','Schritt','Status','Notizen','Beschluss / Aufgabe','Verantwortlich'].forEach(x=>h.append(el('th','',x)));t.append(h);
+  STEPS.forEach(s=>{const d=state[s.n];if(filt!=='alle'&&d.status!==filt)return;const r=el('tr','r');r.onclick=()=>{showTab('S');select(s.n,true);};
+    r.append(el('td','',String(s.n)),el('td','',s.lane),el('td','',s.title));const st=el('td');const dot=el('span','dot');dot.style.background=col(d.status);st.append(dot,lab(d.status));r.append(st,el('td','',d.note),el('td','',d.decision),el('td','',d.owner));t.append(r);});
+  v.append(t);}
+function showTab(k){const l=k==='L';$('main').style.display=l?'none':'grid';$('listView').style.display=l?'block':'none';$('tS').setAttribute('aria-pressed',!l);$('tL').setAttribute('aria-pressed',l);if(l){$('listView').dataset.init='';renderList();}}
+$('tS').onclick=()=>showTab('S');$('tL').onclick=()=>showTab('L');
+$('tC').onclick=()=>{const L=['UMA-Screening – Besprechungsprotokoll zum Prozessschema (Version 5.29)',''];STEPS.forEach(s=>{const d=state[s.n];if(!d.note&&!d.decision&&!d.owner&&d.status==='offen')return;L.push(s.n+'. '+s.title+' ['+s.lane+']','   Status: '+lab(d.status));if(d.note)L.push('   Notizen: '+d.note.replace(/\n/g,'\n   '));if(d.decision)L.push('   Beschluss/Aufgabe: '+d.decision.replace(/\n/g,'\n   '));if(d.owner)L.push('   Verantwortlich: '+d.owner);L.push('');});
+  const tx=L.join('\n');const done=()=>{const b=$('tC'),o=b.textContent;b.textContent='Kopiert ✓';setTimeout(()=>b.textContent=o,1800);};
+  try{navigator.clipboard.writeText(tx).then(done,()=>fallback(tx));}catch(e){fallback(tx);}};
+function fallback(tx){const v=$('listView');showTab('L');const ta=el('textarea');ta.value=tx;ta.style.minHeight='300px';v.prepend(ta);ta.select();}
+document.addEventListener('keydown',e=>{const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;if(e.key==='ArrowRight')select(cur+1,true);if(e.key==='ArrowLeft')select(cur-1,true);});
+loadLocal();paintBadges();renderPanel();renderList();
+$('tE').onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='UMA_Notizen_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$('tI').onclick=()=>$('fi').click();
+$('fi').onchange=()=>{const f=$('fi').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const c=mergeIn(JSON.parse(rd.result));persist();paintBadges();renderPanel();renderList();const b=$('tI'),o=b.textContent;b.textContent=c+' Schritte geladen';setTimeout(()=>b.textContent=o,2500);}catch(e){const b=$('tI');b.textContent='Datei nicht lesbar';setTimeout(()=>b.textContent='Notizen importieren',2500);}$('fi').value='';};rd.readAsText(f);};
+
+</script></body></html>
