@@ -15,7 +15,7 @@ header h1{font-size:17px;margin:0;font-weight:700}header .sub{font-size:12.5px;o
 .tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
 .back{color:#fff;font-size:13px;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 12px;text-decoration:none}#conn{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18)}
 </style>
-<header><div><h1>UMA-Screening – Schritte gemeinsam besprechen</h1><div class="sub">Besprechungsblatt · Prozessschema UMA, Version 5.29 · Stand 09.12.2026 · Version 1.0 · Tuberkulose-Zentrum Hamburg</div></div><a class="back" href="index.html">← Zurück zur Auswahl</a><span id="conn">lokal gespeichert</span><div class="tabs"><button id="tS" aria-pressed="true">Schema</button><button id="tL" aria-pressed="false">Liste aller Schritte</button><button id="tC" title="Alle Schritte mit Notizen als Text kopieren">Protokoll kopieren</button><button id="tE" title="Notizen als Datei speichern">Notizen exportieren</button><button id="tI" title="Gespeicherte Notizen wieder laden">Notizen importieren</button><input type="file" id="fi" accept="application/json,.json" hidden></div></header>
+<header><div><h1>UMA-Screening – Schritte gemeinsam besprechen</h1><div class="sub">Besprechungsblatt · Prozessschema UMA, Version 5.29 · Stand 09.12.2026 · Version 1.1 · Tuberkulose-Zentrum Hamburg</div></div><a class="back" href="index.html">← Zurück zur Auswahl</a><span id="conn">lokal gespeichert</span><div class="tabs"><button id="tS" aria-pressed="true">Schema</button><button id="tL" aria-pressed="false">Liste aller Schritte</button><button id="tC" title="Besprechungsprotokoll als PDF-Datei erstellen">Protokoll als PDF</button><button id="tE" title="Notizen als Datei speichern">Notizen exportieren</button><button id="tI" title="Gespeicherte Notizen wieder laden">Notizen importieren</button><input type="file" id="fi" accept="application/json,.json" hidden></div></header>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:14px;padding:14px;max-width:1900px;margin:0 auto}
 #schemaPane{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;height:calc(100vh - 100px);min-height:420px;position:relative}
@@ -40,6 +40,7 @@ textarea{min-height:130px;resize:vertical}textarea.s{min-height:70px}
 .seg button[data-s=aenderung][aria-pressed=true]{background:var(--chg);border-color:var(--chg)}
 .seg button[data-s=rueck][aria-pressed=true]{background:var(--q);border-color:var(--q)}
 #save{font-size:12px;color:var(--mut);margin-top:8px;min-height:16px}
+#metaBar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 18px;background:#e8eef6;border-bottom:1px solid var(--line);font-size:13px}#metaBar label{display:flex;gap:6px;align-items:center;font-weight:700}#metaBar input{width:min(380px,40vw);padding:5px 8px;font-weight:400}#metaBar span{color:var(--mut)}
 #listView{display:none;padding:14px;max-width:1900px;margin:0 auto}
 #listView table{width:100%;border-collapse:collapse;background:#fff}
 #listView th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-size:13px;position:sticky;top:0}
@@ -51,6 +52,7 @@ textarea{min-height:130px;resize:vertical}textarea.s{min-height:70px}
 .legend{font-size:12.5px;color:var(--mut);margin-top:14px}
 @media (max-width:1000px){main{grid-template-columns:1fr}#schemaPane,#panel{height:auto;max-height:80vh}}
 </style>
+<div id="metaBar"><label>Anlass / Datum <input type="text" id="mAnlass" placeholder="z. B. Abstimmung UMA-Schema, 10.12.2026"></label><label>Teilnehmende <input type="text" id="mTeil" placeholder="Namen, getrennt durch Komma"></label><span>Angaben erscheinen im PDF-Protokoll.</span></div>
 <main id="main">
 <div id="schemaPane"><div id="zoom"><button id="zo">−</button><button id="zi">+</button><button id="zf">einpassen</button><span style="color:#5b667a">Kästchen anklicken oder mit ← → durch die Schritte gehen</span></div><div id="svgbox"><svg id="schema-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 2100.0 2740.0" role="img" aria-label="Swimlane-Prozessschema UMA-Screening mit Zuständigkeiten" font-family="Arial, Helvetica, sans-serif">
 <defs><marker id="uma-arr" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><path d="M0,0 L20,8 L0,16 z" fill="#555"></path></marker><marker id="uma-arr2" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="20" refX="25" refY="10" orient="auto"><path d="M0,0 L26,10 L0,20 z" fill="#1f2a44"></path></marker></defs>
@@ -424,7 +426,7 @@ function renderPanel(){const s=STEPS[cur-1],p=$('panel');p.textContent='';
   p.append(el('label','f','Status'));const seg=el('div','seg');ST.forEach(([k,t])=>{const b=el('button','',t);b.dataset.s=k;b.setAttribute('aria-pressed',state[cur].status===k);b.onclick=()=>{state[cur].status=k;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===k));paintBadges();queue(cur,'status',true);renderList();};seg.append(b);});p.append(seg);
   p.append(field('Notizen','note','textarea'));p.append(field('Beschluss / Aufgabe','decision','textarea','s'));p.append(field('Verantwortlich','owner','input'));
   p.append(el('div','',''));p.lastChild.id='save';
-  p.append(el('div','legend','Die Eingaben werden automatisch in diesem Browser gespeichert (keine Übertragung an einen Server). Zum Weitergeben oder Sichern oben „Notizen exportieren“ nutzen, später mit „Notizen importieren“ wieder laden. Die Farbe der Nummern im Schema zeigt den Status: dunkelblau offen, grün geklärt, orange Änderungsbedarf, violett Rückfrage.'));
+  p.append(el('div','legend','Die Eingaben werden automatisch in diesem Browser gespeichert (keine Übertragung an einen Server). Für das Protokoll oben „Protokoll als PDF“ wählen. Zum Weitergeben oder Sichern „Notizen exportieren“ nutzen, später mit „Notizen importieren“ wieder laden. Die Farbe der Nummern im Schema zeigt den Status: dunkelblau offen, grün geklärt, orange Änderungsbedarf, violett Rückfrage.'));
   showSave();}
 function showSave(msg){const e=$('save');if(e)e.textContent=msg||'';}
 function select(n,scroll){if(n<1||n>STEPS.length)return;flush(cur);cur=n;paintBadges();renderPanel();if(scroll!==false)scrollTo_(n);}
@@ -433,8 +435,10 @@ const KEY='uma-notizen-v1';
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
 function flush(n){if(!timers[n])return;clearTimeout(timers[n]);delete timers[n];
   showSave(persist()?'Gespeichert '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' (nur in diesem Browser)':'Speichern im Browser nicht möglich: bitte Notizen exportieren.');}
-function loadLocal(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)mergeIn(r);}catch(e){}}
-function mergeIn(r){let c=0;for(const k in r){const n=Number(k),s=r[k];if(!(n>=1&&n<=STEPS.length)||!s||typeof s!=='object')continue;
+const META={anlass:'',teil:''};
+function saveMeta(){try{localStorage.setItem(KEY+'-meta',JSON.stringify(META))}catch(e){}}
+function loadLocal(){try{const m=JSON.parse(localStorage.getItem(KEY+'-meta')||'null');if(m){META.anlass=String(m.anlass||'');META.teil=String(m.teil||'');}}catch(e){}$('mAnlass').value=META.anlass;$('mTeil').value=META.teil;try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)mergeIn(r);}catch(e){}}
+function mergeIn(r){let c=0;if(r&&r._meta&&typeof r._meta==='object'){META.anlass=String(r._meta.anlass||META.anlass);META.teil=String(r._meta.teil||META.teil);$('mAnlass').value=META.anlass;$('mTeil').value=META.teil;saveMeta();}for(const k in r){const n=Number(k),s=r[k];if(!(n>=1&&n<=STEPS.length)||!s||typeof s!=='object')continue;
   ['status','note','decision','owner'].forEach(f=>{if(typeof s[f]==='string'){state[n][f]=f==='status'&&!ST.some(x=>x[0]===s[f])?'offen':s[f];}});c++;}return c;}
 function applyRemote(n,d){if(!d||!STEPS[n-1])return;const loc=state[n];const act=document.activeElement;
   ['status','note','decision','owner'].forEach(k=>{if(typeof d[k]!=='string')return;if(timers[n]&&n===cur)return;if(n===cur&&act&&act.id==='fld_'+k)return;loc[k]=d[k];});
@@ -449,13 +453,73 @@ function renderList(){const v=$('listView');if(v.style.display==='none'&&v.datas
   v.append(t);}
 function showTab(k){const l=k==='L';$('main').style.display=l?'none':'grid';$('listView').style.display=l?'block':'none';$('tS').setAttribute('aria-pressed',!l);$('tL').setAttribute('aria-pressed',l);if(l){$('listView').dataset.init='';renderList();}}
 $('tS').onclick=()=>showTab('S');$('tL').onclick=()=>showTab('L');
-$('tC').onclick=()=>{const L=['UMA-Screening – Besprechungsprotokoll zum Prozessschema (Version 5.29)',''];STEPS.forEach(s=>{const d=state[s.n];if(!d.note&&!d.decision&&!d.owner&&d.status==='offen')return;L.push(s.n+'. '+s.title+' ['+s.lane+']','   Status: '+lab(d.status));if(d.note)L.push('   Notizen: '+d.note.replace(/\n/g,'\n   '));if(d.decision)L.push('   Beschluss/Aufgabe: '+d.decision.replace(/\n/g,'\n   '));if(d.owner)L.push('   Verantwortlich: '+d.owner);L.push('');});
-  const tx=L.join('\n');const done=()=>{const b=$('tC'),o=b.textContent;b.textContent='Kopiert ✓';setTimeout(()=>b.textContent=o,1800);};
-  try{navigator.clipboard.writeText(tx).then(done,()=>fallback(tx));}catch(e){fallback(tx);}};
-function fallback(tx){const v=$('listView');showTab('L');const ta=el('textarea');ta.value=tx;ta.style.minHeight='300px';v.prepend(ta);ta.select();}
+
+/* ---------- PDF-Protokoll (ohne externe Bibliothek) ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN={'€':128,'‚':130,'„':132,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151};
+function enc(t){let o='';for(const ch of t){let c=ch.charCodeAt(0);if(ch==='→'){o+='->';continue}if(ch==='≥'){o+='>=';continue}if(ch==='≤'){o+='<=';continue}if(ch===' '){o+=' ';continue}
+  if(WIN[ch]){o+=String.fromCharCode(WIN[ch]);continue}if(c>=32&&c<=255&&!(c>=127&&c<=159)){o+=ch;continue}if(c===9){o+='  ';continue}o+='?';}return o;}
+function cw(ch,bold){const c=ch.charCodeAt(0);let w;if(c>=32&&c<=126)w=HW[c-32];else if(c===0xdf)w=611;else if('ÄÖÜ'.includes(ch))w=722;else if(c>=0xc0&&c<=0xff)w=556;else if(c>=128&&c<=159)w=556;else w=556;return bold?w*1.07:w;}
+function tw(t,sz,bold){let w=0;for(const ch of t)w+=cw(ch,bold);return w*sz/1000;}
+function wrap(t,sz,bold,maxw){const out=[];String(t).split(/\r?\n/).forEach(par=>{if(!par.trim()){out.push('');return;}let line='';par.split(/ +/).forEach(word=>{
+  while(tw(word,sz,bold)>maxw){let k=1;while(k<word.length&&tw(word.slice(0,k+1),sz,bold)<=maxw)k++;if(line){out.push(line);line=''}out.push(word.slice(0,k));word=word.slice(k);}
+  const tryl=line?line+' '+word:word;if(tw(tryl,sz,bold)<=maxw)line=tryl;else{out.push(line);line=word;}});out.push(line);});return out;}
+function pdfEsc(t){return enc(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function buildPDF(){
+  const PW=595.28,PH=841.89,ML=56,MR=56,MT=62,MB=62,CW=PW-ML-MR;const pages=[[]];let y=PH-MT;
+  const cur_=()=>pages[pages.length-1];
+  function newPage(){pages.push([]);y=PH-MT;}
+  function need(h){if(y-h<MB)newPage();}
+  function line(t,sz,bold,x,gray){need(sz*1.3);cur_().push({t,sz,bold,x:x===undefined?ML:x,y:y-sz,g:gray||0});y-=sz*1.3;}
+  function para(t,sz,bold,indent,gray,gap){const ls=wrap(t,sz,bold,CW-(indent||0));ls.forEach(l=>line(l,sz,bold,ML+(indent||0),gray));y-=(gap===undefined?3:gap);}
+  function rule(){need(8);cur_().push({rule:1,y:y-3});y-=8;}
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const ds=pad(now.getDate())+'.'+pad(now.getMonth()+1)+'.'+now.getFullYear()+', '+pad(now.getHours())+':'+pad(now.getMinutes())+' Uhr';
+  line('Besprechungsprotokoll',20,true);y-=2;
+  line('UMA-Screening auf Tuberkulose: Prozessschema mit Zuständigkeiten',11.5,false);
+  line('Tuberkulose-Zentrum Hamburg · Schema Version 5.29, Stand 09.12.2026',9.5,false,ML,.35);y-=4;rule();
+  if(META.anlass)para('Anlass / Datum: '+META.anlass,10,false);
+  if(META.teil)para('Teilnehmende: '+META.teil,10,false);
+  para('Protokoll erstellt am '+ds,10,false,0,.35,6);
+  const cnt={offen:0,geklaert:0,aenderung:0,rueck:0};STEPS.forEach(s=>cnt[state[s.n].status in cnt?state[s.n].status:'offen']++);
+  line('Stand der Besprechung',13,true);y-=1;
+  para(STEPS.length+' Schritte: '+cnt.geklaert+' geklärt, '+cnt.aenderung+' mit Änderungsbedarf, '+cnt.rueck+' mit Rückfrage, '+cnt.offen+' offen.',10,false,0,0,8);
+  const filled=STEPS.filter(s=>{const d=state[s.n];return d.status!=='offen'||d.note.trim()||d.decision.trim()||d.owner.trim();});
+  const dec=STEPS.filter(s=>state[s.n].decision.trim()||(state[s.n].owner.trim()));
+  line('Beschlüsse und Aufgaben',13,true);y-=1;
+  if(!dec.length)para('Keine Beschlüsse oder Aufgaben eingetragen.',10,false,0,.35,8);
+  dec.forEach(s=>{const d=state[s.n];need(40);para('Schritt '+s.n+': '+s.title,10,true,0,0,1);
+    const x=[];if(d.decision.trim())x.push(d.decision.trim());if(d.owner.trim())x.push('Verantwortlich: '+d.owner.trim());para(x.join('\n'),10,false,14,0,6);});
+  y-=4;line('Notizen je Schritt',13,true);y-=1;
+  if(!filled.length)para('Keine Eintragungen.',10,false,0,.35,8);
+  filled.forEach(s=>{const d=state[s.n];need(70);rule();
+    para(s.n+'. '+s.title,10.5,true,0,0,1);
+    para('Zuständigkeit: '+s.lane+'  |  Status: '+lab(d.status),9,false,0,.35,3);
+    if(d.note.trim()){para('Notizen:',9.5,true,0,0,1);para(d.note.trim(),10,false,14,0,4);}
+    if(d.decision.trim()){para('Beschluss / Aufgabe:',9.5,true,0,0,1);para(d.decision.trim(),10,false,14,0,4);}
+    if(d.owner.trim())para('Verantwortlich: '+d.owner.trim(),10,false,0,0,4);});
+  /* Seiten schreiben */
+  const objs=[];const add=c=>{objs.push(c);return objs.length;};
+  add('<< /Type /Catalog /Pages 2 0 R >>');add('PLACEHOLDER');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids=[],N=pages.length;
+  pages.forEach((items,pi)=>{let c='';items.forEach(it=>{if(it.rule){c+='0.75 G 0.6 w '+ML+' '+it.y.toFixed(2)+' m '+(PW-MR)+' '+it.y.toFixed(2)+' l S\n';return;}
+      const g=it.g;c+='BT /'+(it.bold?'F2':'F1')+' '+it.sz+' Tf '+(g?g+' g ':'0 g ')+it.x.toFixed(2)+' '+it.y.toFixed(2)+' Td ('+pdfEsc(it.t)+') Tj ET\n';});
+    c+='BT /F1 8 Tf 0.4 g '+ML+' 34 Td ('+pdfEsc('UMA-Screening · Besprechungsprotokoll · '+ds)+') Tj ET\n';
+    const ft='Seite '+(pi+1)+' von '+N;c+='BT /F1 8 Tf 0.4 g '+(PW-MR-tw(ft,8,false)).toFixed(2)+' 34 Td ('+pdfEsc(ft)+') Tj ET\n';
+    const cid=add('<< /Length '+c.length+' >>\nstream\n'+c+'endstream');
+    const pid=add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>');kids.push(pid+' 0 R');});
+  objs[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>';
+  const info=add('<< /Title ('+pdfEsc('Besprechungsprotokoll UMA-Screening')+') /Creator (uma-notizen.html) >>');
+  let out='%PDF-1.4\n',off=[];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+  const xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';off.forEach(o=>{out+=String(o).padStart(10,'0')+' 00000 n \n';});
+  out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n';
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u;}
+$('tC').onclick=()=>{flush(cur);const b=$('tC'),o=b.textContent;try{const u=buildPDF();const bl=new Blob([u],{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);
+  const n=new Date();a.download='UMA_Besprechungsprotokoll_'+n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);b.textContent='PDF erstellt ✓';}catch(e){b.textContent='PDF-Fehler';}setTimeout(()=>b.textContent=o,2200);};
+$('mAnlass').oninput=e=>{META.anlass=e.target.value;saveMeta();};$('mTeil').oninput=e=>{META.teil=e.target.value;saveMeta();};
 document.addEventListener('keydown',e=>{const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;if(e.key==='ArrowRight')select(cur+1,true);if(e.key==='ArrowLeft')select(cur-1,true);});
 loadLocal();paintBadges();renderPanel();renderList();
-$('tE').onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='UMA_Notizen_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$('tE').onclick=()=>{const b=new Blob([JSON.stringify(Object.assign({_meta:META},state),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='UMA_Notizen_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('tI').onclick=()=>$('fi').click();
 $('fi').onchange=()=>{const f=$('fi').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const c=mergeIn(JSON.parse(rd.result));persist();paintBadges();renderPanel();renderList();const b=$('tI'),o=b.textContent;b.textContent=c+' Schritte geladen';setTimeout(()=>b.textContent=o,2500);}catch(e){const b=$('tI');b.textContent='Datei nicht lesbar';setTimeout(()=>b.textContent='Notizen importieren',2500);}$('fi').value='';};rd.readAsText(f);};
 
