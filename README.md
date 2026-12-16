@@ -4,13 +4,13 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.34 | 16.12.2026 |
-| `cmr.html` | Caffamacherreihe (CMR) | 2.26 | 16.12.2026 |
-| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.32 | 16.12.2026 |
+| `index.html` | Auswahlseite | 1.35 | 16.12.2026 |
+| `cmr.html` | Caffamacherreihe (CMR) | 2.27 | 16.12.2026 |
+| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.33 | 16.12.2026 |
 | `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.1 | 10.12.2026 |
 | `laender.html` | Hilfsliste: Länder mit TB-Inzidenz über 100/100.000 (aus uma.html) | 1.1 | 16.12.2026 |
-| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.11 | 16.12.2026 |
-| `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.9 | 16.12.2026 |
+| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.12 | 16.12.2026 |
+| `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.10 | 16.12.2026 |
 
 Jede Entscheidungshilfe enthält Risikoabfrage, Handlungsplan mit Zuständigkeiten, Prozessschema (SVG, durchlaufene Pfade hervorgehoben) und Zuständigkeitsmatrix. Der Änderungsverlauf steht jeweils in der Seite unter „Allgemeine Grundlagen und Grenzen“.
 
@@ -39,3 +39,7 @@ Bei jeder Änderung an einer Entscheidungshilfe die Versionsnummer anheben, den 
 ## Inzidenz in Deutschland
 
 Zusätzlich zu den WHO-Werten ist die TB-Inzidenz nach Staatsangehörigkeit 2020–2024 (Domaszewska et al., J Infect 2026, doi:10.1016/j.jinf.2026.106914) eingebettet (Konstante `DE` in den Entscheidungshilfen; Liste in `laender.html`). Sie wirkt nur hochstufend und nur auf das Herkunftsland. Stand 16.12.2026: vorläufig, Artikel (Journal Pre-proof) und Dashboard sind noch nicht endgültig veröffentlicht.
+
+## Handreichungen
+
+Die Handreichungen zur präventiven Therapie liegen als PDF in `handreichungen/` (Erwachsene und Kinder, Version 1.0, Stand 14.12.2026). Bei einer neuen Fassung die Datei unter gleichem Namen ersetzen und Version/Stand in `index.html` und den vier Entscheidungshilfen anpassen.
