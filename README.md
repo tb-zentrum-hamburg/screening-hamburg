@@ -4,13 +4,13 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.37 | 16.12.2026 |
-| `cmr.html` | Caffamacherreihe (CMR) | 2.29 | 16.12.2026 |
-| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.35 | 16.12.2026 |
+| `index.html` | Auswahlseite | 1.38 | 16.12.2026 |
+| `cmr.html` | Caffamacherreihe (CMR) | 2.30 | 16.12.2026 |
+| `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.36 | 16.12.2026 |
 | `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.1 | 10.12.2026 |
 | `laender.html` | Hilfsliste: Länder mit TB-Inzidenz über 100/100.000 (aus uma.html) | 1.1 | 16.12.2026 |
-| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.14 | 16.12.2026 |
-| `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.12 | 16.12.2026 |
+| `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.15 | 16.12.2026 |
+| `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.13 | 16.12.2026 |
 
 Jede Entscheidungshilfe enthält Risikoabfrage, Handlungsplan mit Zuständigkeiten, Prozessschema (SVG, durchlaufene Pfade hervorgehoben) und Zuständigkeitsmatrix. Der Änderungsverlauf steht jeweils in der Seite unter „Allgemeine Grundlagen und Grenzen“.
 
@@ -42,4 +42,4 @@ Zusätzlich zu den WHO-Werten ist die TB-Inzidenz nach Staatsangehörigkeit 2020
 
 ## Handreichungen
 
-Die Handreichungen zur präventiven Therapie liegen als PDF in `handreichungen/` (Erwachsene und Kinder, Version 1.1, Stand 16.12.2026). Bei einer neuen Fassung die Datei unter gleichem Namen ersetzen und Version/Stand in `index.html` und den vier Entscheidungshilfen anpassen.
+Die Handreichungen zur präventiven Therapie liegen als PDF in `handreichungen/` (Erwachsene und Kinder, Version 1.1, Stand 16.12.2026). Bei einer neuen Fassung die Datei unter gleichem Namen ersetzen und Version/Stand in `index.html` und in `hrBox` der vier Entscheidungshilfen anpassen.
