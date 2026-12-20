@@ -15,13 +15,13 @@ header h1{font-size:17px;margin:0;font-weight:700}header .sub{font-size:12.5px;o
 .tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
 .back{color:#fff;font-size:13px;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 12px;text-decoration:none}#conn{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18)}
 </style>
-<header><div><h1>UMA-Screening – Schritte gemeinsam besprechen</h1><div class="sub">Besprechungsblatt · Prozessschema UMA, Version 5.29 (Knoten 7, 9, 10 nach 5.45, Nummerierung nach Ablauf) · Stand 20.12.2026 · Version 1.4 · Tuberkulose-Zentrum Hamburg</div></div><a class="back" href="index.html">← Zurück zur Auswahl</a><span id="conn">lokal gespeichert</span><div class="tabs"><button id="tS" aria-pressed="true">Schema</button><button id="tL" aria-pressed="false">Liste aller Schritte</button><button id="tC" title="Besprechungsprotokoll als PDF-Datei erstellen">Protokoll als PDF</button><button id="tE" title="Notizen als Datei speichern">Notizen exportieren</button><button id="tI" title="Gespeicherte Notizen wieder laden">Notizen importieren</button><input type="file" id="fi" accept="application/json,.json" hidden></div></header>
+<header><div><h1>UMA-Screening – Schritte gemeinsam besprechen</h1><div class="sub">Besprechungsblatt · Prozessschema UMA, Version 5.29 (Knoten 7, 9, 10 nach 5.45, Nummerierung nach Ablauf) · Stand 20.12.2026 · Version 1.5 · Tuberkulose-Zentrum Hamburg</div></div><a class="back" href="index.html">← Zurück zur Auswahl</a><span id="conn">lokal gespeichert</span><div class="tabs"><button id="tS" aria-pressed="true">Schema</button><button id="tL" aria-pressed="false">Liste aller Schritte</button><button id="tC" title="Besprechungsprotokoll als PDF-Datei erstellen">Protokoll als PDF</button><button id="tE" title="Notizen als Datei speichern">Notizen exportieren</button><button id="tI" title="Gespeicherte Notizen wieder laden">Notizen importieren</button><input type="file" id="fi" accept="application/json,.json" hidden></div></header>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:14px;padding:14px;max-width:1900px;margin:0 auto}
 #schemaPane{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;height:calc(100vh - 100px);min-height:420px;position:relative}
 #svgbox svg{display:block;height:auto}
 #zoom{position:sticky;top:0;left:0;z-index:2;background:rgba(255,255,255,.95);padding:6px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;font-size:13px}
-#zoom button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer}
+#zoom button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer}#zoom #zi,#zoom #zo{min-width:36px;font-size:20px;line-height:1.1;font-weight:700}#zoom button[aria-pressed=true]{background:#003063;color:#fff;border-color:#003063}#zoom{flex-wrap:wrap}#schemaPane{cursor:grab}#schemaPane.drag{cursor:grabbing;user-select:none}
 .nd{cursor:pointer}.nd:hover rect,.nd:hover polygon{stroke-width:4}
 .nd.sel rect,.nd.sel polygon{stroke:#e10019!important;stroke-width:6!important}
 .badge circle{stroke:#fff;stroke-width:2}.badge text{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none}
@@ -54,7 +54,7 @@ textarea{min-height:130px;resize:vertical}textarea.s{min-height:70px}
 </style>
 <div id="metaBar"><label>Anlass / Datum <input type="text" id="mAnlass" placeholder="z. B. Abstimmung UMA-Schema, 10.12.2026"></label><label>Teilnehmende <input type="text" id="mTeil" placeholder="Namen, getrennt durch Komma"></label><span>Angaben erscheinen im PDF-Protokoll.</span></div>
 <main id="main">
-<div id="schemaPane"><div id="zoom"><button id="zo">−</button><button id="zi">+</button><button id="zf">einpassen</button><span style="color:#5b667a">Kästchen anklicken oder mit ← → durch die Schritte gehen</span></div><div id="svgbox"><svg id="schema-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 2100.0 2740.0" role="img" aria-label="Swimlane-Prozessschema UMA-Screening mit Zuständigkeiten" font-family="Arial, Helvetica, sans-serif">
+<div id="schemaPane"><div id="zoom"><button id="zi" title="Vergrößern" aria-label="Schema vergrößern">+</button><button id="zo" title="Verkleinern" aria-label="Schema verkleinern">−</button><button id="zf" title="Ganzes Schema einpassen">Auto</button><button id="zs" aria-pressed="false" title="Beim Wechsel des Schritts auf diesen zoomen">Zoom auf gewählten Schritt: aus</button><span style="color:#5b667a">Kästchen anklicken oder mit ← → durch die Schritte gehen · Schema mit gedrückter Maustaste verschieben, Strg + Mausrad zoomt</span></div><div id="svgbox"><svg id="schema-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 2100.0 2740.0" role="img" aria-label="Swimlane-Prozessschema UMA-Screening mit Zuständigkeiten" font-family="Arial, Helvetica, sans-serif">
 <defs><marker id="uma-arr" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><path d="M0,0 L20,8 L0,16 z" fill="#555"></path></marker><marker id="uma-arr2" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="20" refX="25" refY="10" orient="auto"><path d="M0,0 L26,10 L0,20 z" fill="#1f2a44"></path></marker></defs>
 <rect width="2100" height="2670" fill="#fff"></rect>
 <text x="1050.0" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a44">Screening unbegleiteter minderjähriger Ausländer (UMA) auf Tuberkulose und tuberkulöse Infektion (TBI) – Prozess mit Zuständigkeiten</text>
@@ -406,9 +406,17 @@ svg.querySelectorAll('g.nd').forEach(g=>{const k=g.id?g.id.replace(/^n-/,''):g.g
   b.append(c,t);g.append(b);g.dataset.step=s.n;nodes.push({g,c,n:s.n});
   g.addEventListener('click',()=>select(s.n,false));});
 function paintBadges(){nodes.forEach(o=>o.c.setAttribute('fill',col(state[o.n].status)));nodes.forEach(o=>o.g.classList.toggle('sel',o.n===cur));}
-function setZoom(w){zoomW=Math.max(700,Math.min(4000,w));svg.style.width=zoomW+'px';}
+function setZoom(w,keep){const p=$('schemaPane'),old=zoomW;zoomW=Math.max(700,Math.min(4000,w));svg.style.width=zoomW+'px';
+  if(old&&keep!==false){const f=zoomW/old,cx=p.scrollLeft+p.clientWidth/2,cy=p.scrollTop+p.clientHeight/2;p.scrollLeft=cx*f-p.clientWidth/2;p.scrollTop=cy*f-p.clientHeight/2;}}
 function fit(){setZoom($('schemaPane').clientWidth-4);}
-fit();$('zi').onclick=()=>setZoom(zoomW*1.2);$('zo').onclick=()=>setZoom(zoomW/1.2);$('zf').onclick=fit;
+fit();$('zi').onclick=()=>setZoom(zoomW*1.3);$('zo').onclick=()=>setZoom(zoomW/1.3);$('zf').onclick=()=>{fit();$('schemaPane').scrollTo(0,0);};
+let zStep=false;$('zs').onclick=()=>{zStep=!zStep;$('zs').setAttribute('aria-pressed',zStep);$('zs').textContent='Zoom auf gewählten Schritt: '+(zStep?'an':'aus');if(zStep){setZoom(Math.max(zoomW,1700));scrollTo_(cur);}else{fit();}};
+(function(){const p=$('schemaPane');let d=null,moved=false;
+ p.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('#zoom'))return;d={x:e.clientX,y:e.clientY,l:p.scrollLeft,t:p.scrollTop};moved=false;});
+ window.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;p.classList.add('drag');p.scrollLeft=d.l-dx;p.scrollTop=d.t-dy;});
+ window.addEventListener('pointerup',()=>{d=null;p.classList.remove('drag');});
+ p.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+ p.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(zoomW*(e.deltaY<0?1.12:1/1.12));},{passive:false});})();
 function scrollTo_(n){const o=nodes.find(x=>x.n===n);if(!o)return;const p=$('schemaPane'),r=o.g.getBoundingClientRect(),pr=p.getBoundingClientRect();
   p.scrollTo({left:p.scrollLeft+r.left-pr.left-pr.width/2+r.width/2,top:p.scrollTop+r.top-pr.top-pr.height/2+r.height/2,behavior:'smooth'});}
 function el(t,cls,txt){const e=document.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -430,7 +438,7 @@ function renderPanel(){const s=STEPS[cur-1],p=$('panel');p.textContent='';
   p.append(el('div','legend','Die Eingaben werden automatisch in diesem Browser gespeichert (keine Übertragung an einen Server). Für das Protokoll oben „Protokoll als PDF“ wählen. Zum Weitergeben oder Sichern „Notizen exportieren“ nutzen, später mit „Notizen importieren“ wieder laden. Die Farbe der Nummern im Schema zeigt den Status: dunkelblau offen, grün geklärt, orange Änderungsbedarf, violett Rückfrage.'));
   showSave();}
 function showSave(msg){const e=$('save');if(e)e.textContent=msg||'';}
-function select(n,scroll){if(n<1||n>STEPS.length)return;flush(cur);cur=n;paintBadges();renderPanel();if(scroll!==false)scrollTo_(n);}
+function select(n,scroll){if(n<1||n>STEPS.length)return;flush(cur);cur=n;paintBadges();renderPanel();if(scroll!==false||zStep)scrollTo_(n);}
 function queue(n,key,now){showSave('Speichere …');clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),now?50:900);}
 const KEY='uma-notizen-v1';
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
