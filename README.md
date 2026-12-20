@@ -7,7 +7,7 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 | `index.html` | Auswahlseite | 1.47 | 20.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.37 | 20.12.2026 |
 | `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.45 | 20.12.2026 |
-| `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.3 | 20.12.2026 |
+| `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.4 | 20.12.2026 |
 | `laender.html` | Hilfsliste: Länder mit TB-Inzidenz über 100/100.000 (aus uma.html) | 1.2 | 16.12.2026 |
 | `bks.html` | Ankunftszentrum Bargkoppelstieg (BKS) | 3.22 | 20.12.2026 |
 | `praxis.html` | Ohne Indikation nach § 36 IfSG (Haus-, Betriebs- und weitere Ärzt(inn)en) | 2.19 | 20.12.2026 |
@@ -22,7 +22,7 @@ Die neutrale Fassung ohne Hamburg-Gestaltung und ohne Standortbezug ist ein eige
 
 ## Besprechungsblatt UMA
 
-`uma-notizen.html` (Version 1.3, 20.12.2026): UMA-Prozessschema mit nummerierten Schritten; je Schritt Status, Notizen, Beschluss/Aufgabe und Verantwortlich. Die Eingaben liegen nur im Browser der eingebenden Person (localStorage, keine Übertragung); Weitergabe über „Notizen exportieren“ / „Notizen importieren“ (JSON), „Protokoll als PDF“ erzeugt im Browser ein Besprechungsprotokoll (Anlass, Teilnehmende, Statusübersicht, Beschlüsse, Notizen je Schritt) ohne externe Bibliothek. Änderungen: 1.3 (20.12.2026) Gesundheitsuntersuchung (10) nach Zeugnis (6) vor Knoten 7; 1.2 (20.12.2026) Knoten 7 (Inzidenz/Fluchtroute) und 9 (Kein QFT-Angebot) in der Bahn des Gutachtendienstes; 1.1 (10.12.2026) PDF-Protokoll statt Text-Kopie, Felder Anlass und Teilnehmende; 1.0 (09.12.2026) erste Fassung. Das Schema entspricht UMA 5.29, ergänzt um die Verschiebung der Knoten 7 und 9 aus UMA 5.44 und die Gesundheitsuntersuchung nach Knoten 6 aus UMA 5.45, und wird bei Änderungen an `uma.html` nicht automatisch nachgeführt.
+`uma-notizen.html` (Version 1.4, 20.12.2026): UMA-Prozessschema mit nummerierten Schritten; je Schritt Status, Notizen, Beschluss/Aufgabe und Verantwortlich. Die Eingaben liegen nur im Browser der eingebenden Person (localStorage, keine Übertragung); Weitergabe über „Notizen exportieren“ / „Notizen importieren“ (JSON), „Protokoll als PDF“ erzeugt im Browser ein Besprechungsprotokoll (Anlass, Teilnehmende, Statusübersicht, Beschlüsse, Notizen je Schritt) ohne externe Bibliothek. Änderungen: 1.4 (20.12.2026) Schritte nach Ablauf neu nummeriert (Gesundheitsuntersuchung 7, Inzidenz/Fluchtroute 8, Empfehlung QFT 9, Kein QFT-Angebot 10; gespeicherte Notizen und ältere Exportdateien werden automatisch umgeschrieben); 1.3 (20.12.2026) Gesundheitsuntersuchung (10) nach Zeugnis (6) vor Knoten 7; 1.2 (20.12.2026) Knoten 7 (Inzidenz/Fluchtroute) und 9 (Kein QFT-Angebot) in der Bahn des Gutachtendienstes; 1.1 (10.12.2026) PDF-Protokoll statt Text-Kopie, Felder Anlass und Teilnehmende; 1.0 (09.12.2026) erste Fassung. Das Schema entspricht UMA 5.29, ergänzt um die Verschiebung der Knoten 7 und 9 aus UMA 5.44 und die Gesundheitsuntersuchung nach Knoten 6 aus UMA 5.45, und wird bei Änderungen an `uma.html` nicht automatisch nachgeführt.
 
 ## Länderdaten (Inzidenz, MDR/RR)
 
