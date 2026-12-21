@@ -4,7 +4,7 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.48 | 21.12.2026 |
+| `index.html` | Auswahlseite | 1.49 | 21.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.37 | 20.12.2026 |
 | `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.45 | 20.12.2026 |
 | `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.5 | 20.12.2026 |
@@ -34,7 +34,7 @@ GitHub Pages: Branch `main`, Ordner `/` (Root). Lokal genügt das Öffnen von `i
 
 ## Versionspflege
 
-Bei jeder Änderung an einer Entscheidungshilfe die Versionsnummer anheben, den Änderungsverlauf in der Seite ergänzen und die Tabelle oben sowie die Versionsangabe in `index.html` anpassen; auch die Auswahlseite selbst trägt eine Version (Kopf und Fußzeile). Änderungen an `index.html`: 1.47 (20.12.2026) Versionsangaben der Karten nachgeführt (UMA 5.45: Gesundheitsuntersuchung nach dem Zeugnis des Tuberkulose-Zentrums); 1.46 (20.12.2026) Versionsangaben der Karten nachgeführt (UMA 5.44: Knoten Inzidenz/Fluchtroute wieder beim Gutachtendienst); 1.42 (20.12.2026) Versionsangaben der Karten nachgeführt (KANN-Kennzeichnung, Pfeil im Schema); 1.41 (20.12.2026) Versionsangaben der Karten nachgeführt; 1.40 (19.12.2026) Versionsangaben der Karten nachgeführt (Ergebnis-PDF); 1.39 (16.12.2026) Texte in der Fußleiste mittig (auch `laender.html` 1.2); 1.31 (09.12.2026) Link auf das Besprechungsblatt `uma-notizen.html`; 1.30 (09.12.2026) Versionsangaben der Karten nachgeführt (aufgeräumte Prozessschemata); 1.29 (08.12.2026) UMA-Karte mit Titel „Unbegleitete minderjährige Ausländer*innen (UMA)“ und beteiligten Stellen im Untertitel; 1.3 (01.12.2026) Versionsangaben der Karten nachgeführt; 1.2 (24.11.2026) GoatCounter-Seitenaufrufstatistik, Hinweis in der Fußzeile; 1.1 (22.11.2026) Versionsanzeige eingeführt, Kontakt-Fenster; zuvor ohne Zählung.
+Bei jeder Änderung an einer Entscheidungshilfe die Versionsnummer anheben, den Änderungsverlauf in der Seite ergänzen und die Tabelle oben sowie die Versionsangabe in `index.html` anpassen; auch die Auswahlseite selbst trägt eine Version (Kopf und Fußzeile). Änderungen an `index.html`: 1.49 (21.12.2026) Kopf von Fragebogen und Auswertung mit Hamburg-Logo und „Tuberkulose-Zentrum Hamburg“ (Fragebogen 1.5, Auswertung 1.2); 1.48 (21.12.2026) Kasten „Fragebogen und Auswertung“ verlinkt; 1.47 (20.12.2026) Versionsangaben der Karten nachgeführt (UMA 5.45: Gesundheitsuntersuchung nach dem Zeugnis des Tuberkulose-Zentrums); 1.46 (20.12.2026) Versionsangaben der Karten nachgeführt (UMA 5.44: Knoten Inzidenz/Fluchtroute wieder beim Gutachtendienst); 1.42 (20.12.2026) Versionsangaben der Karten nachgeführt (KANN-Kennzeichnung, Pfeil im Schema); 1.41 (20.12.2026) Versionsangaben der Karten nachgeführt; 1.40 (19.12.2026) Versionsangaben der Karten nachgeführt (Ergebnis-PDF); 1.39 (16.12.2026) Texte in der Fußleiste mittig (auch `laender.html` 1.2); 1.31 (09.12.2026) Link auf das Besprechungsblatt `uma-notizen.html`; 1.30 (09.12.2026) Versionsangaben der Karten nachgeführt (aufgeräumte Prozessschemata); 1.29 (08.12.2026) UMA-Karte mit Titel „Unbegleitete minderjährige Ausländer*innen (UMA)“ und beteiligten Stellen im Untertitel; 1.3 (01.12.2026) Versionsangaben der Karten nachgeführt; 1.2 (24.11.2026) GoatCounter-Seitenaufrufstatistik, Hinweis in der Fußzeile; 1.1 (22.11.2026) Versionsanzeige eingeführt, Kontakt-Fenster; zuvor ohne Zählung.
 
 ## Inzidenz in Deutschland
 
@@ -54,8 +54,8 @@ Patientenfragebogen für neu zugewanderte Personen (Deutsch, einfache Sprache, J
 
 | Datei | Inhalt | Version | Stand |
 |---|---|---|---|
-| `bogen/Fragebogen_Tuberkulose-Untersuchung_Deutsch.docx` / `.pdf` | Patientenfragebogen, Hamburg-Design; Teil 4 nur bei Freiwilligem Screening | 1.4 | 21.12.2026 |
-| `bogen/Auswertung_BKS.docx`, `_CMR.docx`, `_UMA.docx`, `_Freiwilliges_Screening.docx` | Ablaufschema je Standort zum Ankreuzen (Fragenverweise 1.1 bis 4.4), Stand der Entscheidungshilfen 20.12.2026 (bks 3.22, cmr 2.37, uma 5.43, praxis 2.19) | 1.1 | 21.12.2026 |
-| `bogen/Auswertung_alle_Standorte.pdf` | alle vier Auswertungsseiten mit Übersichtsseite zum Drucken | 1.1 | 21.12.2026 |
+| `bogen/Fragebogen_Tuberkulose-Untersuchung_Deutsch.docx` / `.pdf` | Patientenfragebogen, Hamburg-Design; Teil 4 nur bei Freiwilligem Screening | 1.5 | 21.12.2026 |
+| `bogen/Auswertung_BKS.docx`, `_CMR.docx`, `_UMA.docx`, `_Freiwilliges_Screening.docx` | Ablaufschema je Standort zum Ankreuzen (Fragenverweise 1.1 bis 4.4), Stand der Entscheidungshilfen 20.12.2026 (bks 3.22, cmr 2.37, uma 5.43, praxis 2.19) | 1.2 | 21.12.2026 |
+| `bogen/Auswertung_alle_Standorte.pdf` | alle vier Auswertungsseiten mit Übersichtsseite zum Drucken | 1.2 | 21.12.2026 |
 
 Der Arzt oder die Ärztin kann den Fragebogen mit der Person durchgehen und die Auswertung des Standorts direkt danach ausfüllen. Ändert sich eine Entscheidungshilfe fachlich, die Auswertungsseite des Standorts und deren Version nachführen. Der Fragebogen liegt bisher nur auf Deutsch vor; für Übersetzungen die Nummerierung unverändert lassen.
