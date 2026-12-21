@@ -47,3 +47,15 @@ Unter dem Ergebnis jeder Entscheidungshilfe (`cmr.html`, `bks.html`, `uma.html`,
 ## Handreichungen
 
 Die Handreichungen zur präventiven Therapie liegen als PDF in `handreichungen/` (Erwachsene und Kinder, Version 1.1, Stand 16.12.2026). Bei einer neuen Fassung die Datei unter gleichem Namen ersetzen und Version/Stand in `index.html` und in `hrBox` der vier Entscheidungshilfen anpassen.
+
+## Fragebogen und Auswertung (`bogen/`)
+
+Patientenfragebogen für neu zugewanderte Personen (Deutsch, einfache Sprache, Ja/Nein/Ich weiß nicht, Fragen nummeriert 1.1 bis 4.4, damit sie nach der Übersetzung für die Auswertung identifizierbar bleiben) und ärztliche Auswertungsseiten je Standort. Grundlage: S3-Leitlinie TB-Risk (AWMF 020-029) und die Entscheidungshilfen in diesem Repository.
+
+| Datei | Inhalt | Version | Stand |
+|---|---|---|---|
+| `bogen/Fragebogen_Tuberkulose-Untersuchung_Deutsch.docx` / `.pdf` | Patientenfragebogen, Hamburg-Design; Teil 4 nur bei Freiwilligem Screening | 1.4 | 21.12.2026 |
+| `bogen/Auswertung_BKS.docx`, `_CMR.docx`, `_UMA.docx`, `_Freiwilliges_Screening.docx` | Ablaufschema je Standort zum Ankreuzen (Fragenverweise 1.1 bis 4.4), Stand der Entscheidungshilfen 20.12.2026 (bks 3.22, cmr 2.37, uma 5.43, praxis 2.19) | 1.1 | 21.12.2026 |
+| `bogen/Auswertung_alle_Standorte.pdf` | alle vier Auswertungsseiten mit Übersichtsseite zum Drucken | 1.1 | 21.12.2026 |
+
+Der Arzt oder die Ärztin kann den Fragebogen mit der Person durchgehen und die Auswertung des Standorts direkt danach ausfüllen. Ändert sich eine Entscheidungshilfe fachlich, die Auswertungsseite des Standorts und deren Version nachführen. Der Fragebogen liegt bisher nur auf Deutsch vor; für Übersetzungen die Nummerierung unverändert lassen.
