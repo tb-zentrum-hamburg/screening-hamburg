@@ -4,7 +4,7 @@ Interaktive Entscheidungshilfen des Tuberkulose-Zentrums Hamburg (Gesundheitsamt
 
 | Datei | Standort / Variante | Version | Stand |
 |---|---|---|---|
-| `index.html` | Auswahlseite | 1.47 | 20.12.2026 |
+| `index.html` | Auswahlseite | 1.48 | 21.12.2026 |
 | `cmr.html` | Caffamacherreihe (CMR) | 2.37 | 20.12.2026 |
 | `uma.html` | Gutachtendienst UMA (Gesundheitsamt Altona) | 5.45 | 20.12.2026 |
 | `uma-notizen.html` | Besprechungsblatt zum UMA-Prozessschema: Schema anklickbar, Notizen/Status/Beschluss je Schritt (Speicherung im Browser, Export/Import als JSON) | 1.5 | 20.12.2026 |
